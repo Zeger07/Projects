@@ -1,0 +1,164 @@
+/*
+Author: Brodin Lloyd
+Purpose: template to be used for all future homework, labs, exams, projects
+*/
+
+//system libraries
+#include <iostream>  //imput/output library
+#include <cstdlib>
+#include <ctime>
+using namespace std; //using namespace standard
+
+
+//user libraries
+
+//global constants not variable
+//science, math, conversion, dimension
+
+//function prototypes
+
+//execution begins here at main
+int main( int argc, char **argv ) {
+    // Intalize random seed
+    srand(time(0));
+
+    // Player stats
+    int health = 50;
+    int attackPower = 5;
+    int gold = 0;
+    int dice = -1; //dice roll
+    bool isRunning = true;
+
+
+    cout << "Welcome to the Dungeon Adventure!\n";
+    cout << "You have " << health << " health and a Basic Sword (Attack Power: " << attackPower << ").\n\n";
+    
+    while( isRunning ){
+        int menuChoice;
+        do{
+            cout << endl << endl;
+            cout << "1. Roll the dice\n";
+            cout << "2. Exit\n";
+            cin >> menuChoice;
+        } while( menuChoice < 1 || menuChoice > 2 );
+
+        if( menuChoice == 2 ){
+            isRunning = false;
+
+        } else {
+         //roll the dice (1 to 6)
+        int diceRoll = rand() % 6 + 1;
+        cout << "Rolling the dice... You rolled a " << diceRoll << "\n";
+        switch (diceRoll)
+    {
+        case 1:
+        case 2:{ //trap
+            int damage = rand() % 6 + 5; //trap damage from 5-10
+            cout << "You fell into a trap and took " << damage << " of damage\n";
+            health = health - damage;
+            if (health <=0) {
+                cout << "You have died! Game Over.\n";
+                isRunning = false;
+            }
+            cout << "You have " << health << " hp left\n";
+            break;
+        }
+        case 3:
+        case 4: { //monster
+            int monsterHealth = rand() % 11 + 10; //set monster health between 10 - 20
+            int monsterAttack = rand() % 5 + 2; // monster attack between 2 and 6
+            bool fled = false; //did player run 
+
+            while ( monsterHealth > 0 && health > 0 && !fled ){
+                cout << "A monster appeared! It has " << monsterHealth << " hp and an attack strength of " << monsterAttack << "\nWhat will you do!!!" << endl;
+                cout << "1. Attack\n2. Defend\n3. Flee\n";
+                int choice;
+                cin >> choice;
+
+                if (choice == 1) { //attack
+                    int playerDamage = attackPower + (rand() % 4 + 1);
+                    cout << "You attack and deal " << playerDamage << " damage!\n";
+                    monsterHealth -= playerDamage;
+                    cout << "The monster has " << monsterHealth << " hp left\n";
+
+                    if (monsterHealth <= 0) {
+                        cout << "You defeated the monster!\n";
+                        gold += 20;
+                        cout << "You gained 20 gold. Total gold: " << gold << "\n";
+                    } else {
+                        cout << "The monster attacks and deals " << monsterAttack << " damage!\n";
+                        health -= monsterAttack;
+
+                        if (health <= 0) {
+                            cout << "You have died! Game Over.\n";
+                            isRunning = false;
+                        }
+                        cout << "You have " << health << " hp left\n";  
+                    }
+                }
+                else if (choice == 2) { //Defend
+                    int reducedDamage = monsterAttack / 2;
+                    cout << "You defend and reduce damage to " << reducedDamage << ".\n";
+                    health -= reducedDamage;
+
+                    if (health <= 0) {
+                        cout << "You have died! Game Over.\n";
+                        isRunning = false;
+                    }
+                    cout << "You have " << health << " hp left\n";
+                }
+                else if (choice == 3) { // flee
+                    int fleeChance = rand() % 2;
+                    if (fleeChance == 1){
+                        cout << "You escaped successfully!\n";
+                        fled = true;
+                    } else {
+                        cout << "Failed to escape! The monster attacks and deals " << monsterAttack << " damage!\n";
+                        health -= monsterAttack * 2;
+
+                        if (health <= 0) {
+                            cout << "You have died! Game Over.\n";
+                            isRunning = false;
+                        }
+                        cout << "You have " << health << " hp left\n";
+                    }
+                } else {
+                    cout << "You froze and stoped in your tracks! GULP\n";
+                    cout << "The monster attacked and hit a " << monsterAttack * 10 << endl;
+                    health -= monsterAttack * 10;
+                    if( health <= 0 ){
+                        cout << "You died! Game Over.\n";
+                        isRunning = false;
+                    }
+                    cout << "You have " << health << " hp left\n";
+                }
+            }
+                break;
+        }
+        case 5:
+        case 6: { //GOLD
+            int goldFound = rand() % 41 + 10; //between 10 - 50 gold
+            gold += goldFound;
+            cout << "You have found a treasure chest with " << goldFound << " gold!\n";
+            cout << "Total gold: " << gold << "\n";
+            break;    
+        } 
+        default:
+            cout << "Invalid roll - something went wrong.\n";
+            break;
+       }
+     }
+    }
+
+    //Final Outcome
+    if (health > 0) {
+        cout << "\nYou survived the dungeon MAN YOUR AWSOME!!!\n";
+    } else {
+        cout << "\nYou have lost Man. Theres always next time!\n";
+    }
+    cout << "Final Stats:\n";
+    cout << "- Health: " << health << "\n";
+    cout << "- Gold: " << gold << "\n";
+    cout << "- Attack Power: " << attackPower << "\n";
+    return 0;
+}

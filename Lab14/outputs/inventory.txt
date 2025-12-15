@@ -1,0 +1,8 @@
+Office Pencils 100 0.50 20  
+Office Markers 50 1.25 25
+Office Erasers 0 0.75 15    
+School Notebooks 30 2.50 10  
+School Binders 5 4.50 8  
+School Folders 2 1.00 5  
+CIS Staplers 0 5.00 10
+CIS Paper 200 1.50 100    
